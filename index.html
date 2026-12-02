@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Injanda Trading — Spare Parts & Services for Printing and Packaging</title>
+<meta name="description" content="Spare parts and services for the printing and packaging industry — web up kites, rollers, blades, stitcher parts, electrical repair and precision manufacturing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230f1b2d'/%3E%3Cpath d='M19 8h10v15.2L19 29.5z' fill='%23fff'/%3E%3Cpath d='M19 33.3l10-6.3V40H19z' fill='%23e8541e'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.min.js';document.head.appendChild(s)"></script>
+<style>
+:root{
+  --navy:#0f1b2d;--navy2:#16283f;--ink:#0b1626;--acc:#e8541e;--acc-d:#c8440f;--acc-t:#fff1ea;
+  --bg:#f2f4f7;--card:#fff;--line:#dde3ea;--line2:#edf0f4;--tx:#18222e;--mu:#637183;
+  --ok:#13804a;--bad:#c62828;--blue:#1f5fbf;--amber:#b86e00;
+  --r:.5rem;--rs:.3rem;--sh:0 1px 2px rgba(11,22,38,.06),0 4px 14px rgba(11,22,38,.06);--sh2:0 10px 32px rgba(11,22,38,.18);
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Thai','Helvetica Neue',Arial,sans-serif;
+  --fd:'Barlow Condensed','Inter',system-ui,sans-serif;
+  --gut:clamp(.875rem,2.4vw,1.5rem);--ic2:var(--acc);
+  --safe-b:env(safe-area-inset-bottom,0px);--bn:3.75rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);font-size:.9375rem;line-height:1.5;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+body.lock{overflow:hidden}
+main{flex:1;width:100%}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+[hidden]{display:none!important}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:100%;max-width:82rem;margin:0 auto;padding:0 var(--gut)}
+.muted{color:var(--mu)}.red{color:var(--bad)}.ok{color:var(--ok)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.65rem;padding:0 1.2rem;border-radius:var(--rs);background:var(--acc);color:#fff;font-weight:600;font-size:.9rem;border:1px solid var(--acc);transition:background .15s,border-color .15s,transform .1s;text-align:center;line-height:1.2;user-select:none}
+.btn:hover{background:var(--acc-d);border-color:var(--acc-d)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.ghost{background:#fff;color:var(--tx);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--navy)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy2)}
+.btn.sm{min-height:2.1rem;padding:0 .8rem;font-size:.8125rem}
+.btn.block{width:100%}
+
+.form{display:grid;gap:.85rem}
+.form label{display:grid;gap:.3rem;font-size:.8125rem;font-weight:600;color:#3b4958}
+.form input,.form textarea,.form select,.in{width:100%;min-height:2.6rem;padding:.5rem .75rem;border:1px solid #c9d1da;border-radius:var(--rs);background:#fff;font-size:.95rem;color:var(--tx)}
+.form textarea{min-height:5rem;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+.topbar{background:var(--ink);color:#c5cfdb;font-size:.78rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;min-height:2.1rem;align-items:center}
+.topbar #announce{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .tb-r{white-space:nowrap;color:#fff}
+
+.head{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 0 var(--acc)}
+.head-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(.75rem,2vw,2rem);padding-top:.8rem;padding-bottom:.8rem}
+.logo{display:flex;align-items:center;gap:.65rem;cursor:pointer}
+.logo .mark{width:2.6rem;height:2.6rem}
+.logo b{display:block;font-family:var(--fd);font-size:1.6rem;letter-spacing:.02em;line-height:1;text-transform:uppercase;font-weight:700}
+.logo small{display:block;font-size:.68rem;color:#9fb0c4;letter-spacing:.14em;text-transform:uppercase;margin-top:.2rem}
+.search{position:relative;display:flex;background:#fff;border-radius:var(--rs);min-width:0;max-width:46rem;width:100%;margin:0 auto}
+.search select{border:0;background:var(--line2);color:var(--tx);padding:0 1.4rem 0 .8rem;font-size:.8125rem;font-weight:500;max-width:11rem;border-radius:var(--rs) 0 0 var(--rs);border-right:1px solid var(--line)}
+.search input{flex:1;min-width:0;border:0;padding:0 .9rem;min-height:2.75rem;background:transparent;font-size:.95rem;color:var(--tx)}
+.search button{display:flex;align-items:center;gap:.4rem;padding:0 1.15rem;background:var(--acc);color:#fff;font-weight:600;border-radius:0 var(--rs) var(--rs) 0}
+.actions{display:flex;gap:.25rem}
+.act{position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.35rem .75rem;border-radius:var(--rs);color:#e6edf5;font-size:.75rem;font-weight:500;min-width:3.8rem}
+.act:hover{background:rgba(255,255,255,.08)}
+.act em{position:absolute;top:.1rem;right:.45rem;min-width:1.1rem;height:1.1rem;padding:0 .3rem;border-radius:1rem;background:var(--acc);color:#fff;font-style:normal;font-size:.68rem;font-weight:700;display:grid;place-items:center;line-height:1}
+.act em[data-n="0"]{display:none}
+
+.cnav{background:var(--navy2);border-top:1px solid rgba(255,255,255,.07)}
+.cnav .wrap{display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
+.cnav a{display:flex;align-items:center;gap:.45rem;white-space:nowrap;padding:.7rem .85rem;color:#c7d3e0;font-size:.8125rem;font-weight:500;border-bottom:2px solid transparent}
+.cnav a:hover{color:#fff}
+.cnav a.on{color:#fff;border-color:var(--acc)}
+.cnav a.cta{margin-left:auto;color:#fff;background:var(--acc);border-radius:var(--rs);margin-block:.35rem;padding:.35rem .9rem;border:0}
+
+.hero{padding-top:1.25rem}
+.banner-card{position:relative;border-radius:var(--r);overflow:hidden;min-height:15.5rem;background:var(--navy);color:#fff;display:flex;align-items:center;padding:clamp(1.5rem,4vw,2.75rem);box-shadow:var(--sh)}
+.banner-card .st{position:relative;z-index:2;max-width:40rem;display:grid;gap:.65rem;justify-items:start}
+.banner-card em{font-style:normal;background:var(--acc);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:.25rem .6rem;border-radius:2px;text-transform:uppercase}
+.banner-card h2{font-family:var(--fd);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.75rem);text-transform:uppercase}
+.banner-card p{color:#cdd8e4}
+.banner-card img{position:absolute;top:0;right:0;width:46%;height:100%;object-fit:cover;opacity:.42}
+
+.sec{margin-top:2rem}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem;border-bottom:2px solid var(--line);padding-bottom:.6rem;position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-2px;width:3.5rem;height:2px;background:var(--acc)}
+.sh h2{font-family:var(--fd);font-size:clamp(1.35rem,2.4vw,1.85rem);text-transform:uppercase;font-weight:700}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.2rem,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.card .ph{position:relative;aspect-ratio:4/3;background:var(--line2);overflow:hidden;display:grid;place-items:center;cursor:pointer}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .wish-tag{position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:.95rem;color:var(--mu);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.card .wish-tag.on{color:var(--bad)}
+.card .bd{display:flex;flex-direction:column;gap:.35rem;padding:.9rem;flex:1}
+.cl{font-size:.68rem;font-weight:700;color:var(--mu);letter-spacing:.08em;text-transform:uppercase}
+.card h4{font-size:.95rem;font-weight:600;line-height:1.3;cursor:pointer}
+.card h4:hover{color:var(--acc)}
+.card p.desc{font-size:.8125rem;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{margin-top:auto;padding-top:.45rem;display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.rq{font-size:.85rem;font-weight:600;color:var(--blue)}
+.price-val{font-size:1rem;font-weight:700;color:var(--navy)}
+.card .add{margin-top:.55rem;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.4rem;border:1.5px solid var(--navy);border-radius:var(--rs);font-weight:600;font-size:.8125rem;color:var(--navy);transition:all .15s}
+.card .add:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.35rem;box-shadow:var(--sh)}
+.tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem;flex-wrap:wrap}
+.tab-btn{padding:.65rem 1rem;font-weight:600;font-size:.875rem;color:var(--mu);border-bottom:2px solid transparent}
+.tab-btn.on{color:var(--acc);border-color:var(--acc)}
+
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+table.tbl th,table.tbl td{padding:.65rem .75rem;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+table.tbl th{background:var(--bg);font-weight:600;color:var(--navy);white-space:nowrap}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:99px;font-size:.72rem;font-weight:600;background:var(--line2);color:var(--tx)}
+.badge.new{background:#e3f2fd;color:#1565c0}
+.badge.quoted{background:#fff3e0;color:#e65100}
+.badge.done{background:#e8f5e9;color:#2e7d32}
+
+footer{background:var(--ink);color:#aab7c6;margin-top:3rem;padding:2.5rem 0 1.25rem;font-size:.875rem;border-top:3px solid var(--acc)}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:2rem}
+footer b{display:block;color:#fff;font-family:var(--fd);font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem}
+footer a{display:block;padding:.25rem 0}
+footer a:hover{color:#fff}
+.copy{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem}
+
+.scrim{position:fixed;inset:0;background:rgba(8,14,24,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:90}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(27rem,100vw);background:#fff;z-index:100;display:flex;flex-direction:column;translate:100% 0;transition:translate .25s ease;box-shadow:var(--sh2)}
+.drawer.on{translate:0 0}
+.drawer-h{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.15rem;background:var(--navy);color:#fff}
+.drawer-b{flex:1;overflow:auto;padding:1rem 1.15rem}
+.drawer-f{padding:1rem 1.15rem;border-top:1px solid var(--line);background:var(--bg)}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--line2)}
+.qty-box{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--rs)}
+.qty-box button{width:1.75rem;height:1.75rem;font-weight:700}
+.qty-box span{padding:0 .5rem;font-size:.85rem;font-weight:600}
+
+.modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:1rem;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.modal.on{opacity:1;visibility:visible;pointer-events:auto}
+.modal-box{position:relative;background:#fff;border-radius:var(--r);width:min(38rem,100%);max-height:90vh;overflow:auto;padding:1.5rem;box-shadow:var(--sh2)}
+.modal-close{position:absolute;top:1rem;right:1rem;width:2rem;height:2rem;border-radius:50%;background:var(--line2);display:grid;place-items:center;font-weight:700}
+
+.toasts{position:fixed;left:50%;translate:-50% 0;bottom:1.25rem;z-index:300;display:grid;gap:.5rem}
+.toast{background:var(--ink);color:#fff;padding:.65rem 1.15rem;border-radius:var(--rs);font-size:.85rem;border-left:3px solid var(--acc);box-shadow:var(--sh2)}
+
+@media(max-width:760px){
+  .head-in{grid-template-columns:auto 1fr;grid-template-areas:"l a" "s s"}
+  .logo{grid-area:l}.actions{grid-area:a}.search{grid-area:s;max-width:none}
+  .fcols,.row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span id="announce">Free estimate on repairs · 6-month warranty · Made to your drawing or sample</span>
+  <span class="tb-r" id="tbContact">Injanda Trading & Consult</span>
+</div></div>
+
+<header class="head"><div class="wrap head-in">
+  <a href="#/" class="logo" id="logoLink" aria-label="Home">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0f1b2d"/><path d="M19 8h10v15.2L19 29.5z" fill="#fff"/><path d="M19 33.3l10-6.3V40H19z" fill="#e8541e"/></svg>
+    <span><b id="storeName">Injanda</b><small id="logoSub">Trading & Consult</small></span>
+  </a>
+  <form class="search" id="searchForm" autocomplete="off">
+    <select id="sCat" aria-label="Category"></select>
+    <input id="q" placeholder="Search by part name, machine brand or SKU" aria-label="Search products">
+    <button type="submit" aria-label="Search"><span>Search</span></button>
+  </form>
+  <div class="actions">
+    <a class="act" id="acctBtn" href="#/account"><span id="acctLabel">Account</span></a>
+    <button class="act" id="wishBtn" aria-label="Wishlist" type="button"><span>Saved</span><em id="wishN" data-n="0">0</em></button>
+    <button class="act cart" id="cartBtn" aria-label="Cart" type="button"><span>Cart</span><em id="cartN" data-n="0">0</em></button>
+  </div>
+</div>
+<nav class="cnav"><div class="wrap" id="cnav"></div></nav>
+</header>
+
+<main id="app"></main>
+
+<footer id="footer"><div class="wrap">
+  <div class="fcols">
+    <div><b id="fName">Injanda Trading & Consult</b><p id="fTag">Spare parts & services for the printing and packaging industry</p><p id="fContact" style="margin-top:.5rem"></p></div>
+    <div><b>Products</b><div id="fCats"></div></div>
+    <div><b>Navigation</b><a href="#/">Storefront</a><a href="#/quote">Request a Quote</a><a href="#/account">Customer / Staff Portal</a><a href="#/admin">Back Office (Admin)</a></div>
+    <div><b>Quality</b><p>DIN ISO 9001 certified manufacturing. Free estimates, 6-month warranty on repairs.</p></div>
+  </div>
+  <p class="copy">© 2026 Injanda Trading & Consult. All rights reserved.</p>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-h"><h3>Quote / Order List</h3><button type="button" id="closeDrawer" aria-label="Close">✕</button></div>
+  <div class="drawer-b" id="cartList"></div>
+  <div class="drawer-f" id="cartFoot"></div>
+</aside>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="config.js"></script>
+<script>
+/* ==================== EMBEDDED IMAGES & DEFAULT CATALOG ==================== */
+window.IMG_BACKUP = {
+  "b1": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f1b2d'/%3E%3Cstop offset='100%25' stop-color='%23233b5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23g)'/%3E%3Ccircle cx='520' cy='180' r='110' fill='none' stroke='%23e8541e' stroke-width='12' opacity='.35'/%3E%3Ctext x='48' y='175' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='28'%3EINJANDA PRECISION PARTS%3C/text%3E%3Ctext x='48' y='210' fill='%23c5cfdb' font-family='sans-serif' font-size='16'%3EPrinting %26 Packaging Spare Parts%3C/text%3E%3C/svg%3E",
+  "part": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23eef2f6'/%3E%3Crect x='110' y='85' width='180' height='130' rx='10' fill='%2316283f'/%3E%3Ccircle cx='200' cy='150' r='34' fill='none' stroke='%23e8541e' stroke-width='8'/%3E%3C/svg%3E"
+};
+
+const CATEGORIES = [
+  { id:'all', label:'All Products' },
+  { id:'kites', label:'Web Up Kites' },
+  { id:'rollers', label:'Rollers' },
+  { id:'blades', label:'Blades & Knives' },
+  { id:'stitcher', label:'Stitcher & Folder' },
+  { id:'electrical', label:'Electrical Repair' },
+  { id:'manufacturing', label:'CNC Manufacturing' }
+];
+
+const DEFAULT_PRODUCTS = [
+  { id:'c01', cat:'kites', kind:'part', name:'Heat-Resistant Web Up Kite', sku:'INJ-K01', img:'part', price:0, stock:50, featured:true, brands:'MAN, Goss, Wifag, KBA, W&H', desc:'Heat-resistant web up kites engineered for high-speed web offset presses.' },
+  { id:'c02', cat:'kites', kind:'part', name:'Standard Web Up Tape & Guide', sku:'INJ-K02', img:'part', price:0, stock:120, featured:false, brands:'Heidelberg, KBA, Komori', desc:'Durable web threading tapes and guide components for commercial rotary presses.' },
+  { id:'c03', cat:'rollers', kind:'part', name:'Ductor, Film & Ink Rollers', sku:'INJ-R01', img:'part', price:0, stock:25, featured:true, brands:'Heidelberg, MAN Roland, KBA', desc:'New manufacture and re-covering of rollers with ceramic, Rilsan, chrome or rubber coatings.' },
+  { id:'c04', cat:'rollers', kind:'part', name:'Chrome & Ceramic Metering Rollers', sku:'INJ-R02', img:'part', price:0, stock:15, featured:false, brands:'W&H, Bobst, Uteco', desc:'High-precision dynamically balanced rollers for flexo and gravure applications.' },
+  { id:'c05', cat:'blades', kind:'part', name:'Precision Folding Blades', sku:'INJ-B01', img:'part', price:0, stock:80, featured:true, brands:'MBO, Stahl, Heidelberg', desc:'Standard, single and double chamfer folding blades with wear-resistant coatings.' },
+  { id:'c06', cat:'blades', kind:'part', name:'Perforating & Slitting Knives', sku:'INJ-B02', img:'part', price:0, stock:95, featured:false, brands:'Müller Martini, Kolbus, Polar', desc:'Hardened tool-steel circular slitters and perforating blades made to OEM specs.' },
+  { id:'c07', cat:'stitcher', kind:'part', name:'Saddle Stitcher Clincher & Driver Parts', sku:'INJ-S01', img:'part', price:0, stock:60, featured:true, brands:'Müller Martini, Hohner, Heidelberg', desc:'Replacement stitching heads, wire guides, drivers, and clincher boxes.' },
+  { id:'c08', cat:'electrical', kind:'service', name:'Servo Motor & Drive Overhaul', sku:'INJ-E01', img:'part', price:0, stock:99, featured:true, brands:'Siemens, Bosch Rexroth, Baumüller, Lenze', desc:'Complete disassembly, bearing & encoder replacement, load testing with 6-month warranty.' },
+  { id:'c09', cat:'manufacturing', kind:'service', name:'5-Axis CNC Custom Parts', sku:'INJ-M01', img:'part', price:0, stock:99, featured:true, brands:'Custom Drawing / Sample', desc:'DIN ISO 9001 precision CNC milling & turning from your sample or CAD drawing.' }
+];
+
+const DEFAULT_SETTINGS = {
+  storeName: 'Injanda',
+  logoSub: 'Trading & Consult',
+  announce: 'Free estimate on repairs · 6-month warranty · Made to your drawing or sample',
+  phone: '+66 (0) 2-000-0000',
+  email: 'sales@injanda.com',
+  address: 'Bangkok, Thailand'
+};
+
+/* ==================== STATE & PERSISTENCE ==================== */
+const LS = {
+  get(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+const state = {
+  route: 'home',
+  cat: 'all',
+  q: '',
+  adminTab: 'products',
+  products: LS.get('inj_products', DEFAULT_PRODUCTS),
+  orders: LS.get('inj_orders', []),
+  settings: LS.get('inj_settings', DEFAULT_SETTINGS),
+  cart: LS.get('inj_cart', []),
+  wish: LS.get('inj_wish', []),
+  session: LS.get('inj_session', null),
+  sb: null,
+  dbConnected: false
+};
+
+function initSupabase() {
+  if (window.supabase && typeof SUPABASE_URL === 'string' && SUPABASE_URL.startsWith('http') && typeof SUPABASE_ANON_KEY === 'string' && SUPABASE_ANON_KEY.length > 20) {
+    try {
+      state.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } catch (e) {
+      console.warn('Supabase init error:', e);
+    }
+  }
+}
+
+async function syncFromSupabase() {
+  if (!state.sb) return;
+  try {
+    const [pRes, sRes, oRes] = await Promise.all([
+      state.sb.from('products').select('id,data').order('sort_order', { ascending: true }),
+      state.sb.from('settings').select('data').eq('id', 'main').maybeSingle(),
+      state.sb.from('orders').select('id,data,created_at').order('created_at', { ascending: false })
+    ]);
+    if (!pRes.error) {
+      state.dbConnected = true;
+      if (Array.isArray(pRes.data) && pRes.data.length > 0) {
+        state.products = pRes.data.map(r => ({ id: r.id, ...(r.data || {}) }));
+        LS.set('inj_products', state.products);
+      }
+    }
+    if (!sRes.error && sRes.data && sRes.data.data) {
+      state.settings = { ...DEFAULT_SETTINGS, ...sRes.data.data };
+      LS.set('inj_settings', state.settings);
+    }
+    if (!oRes.error && Array.isArray(oRes.data)) {
+      state.orders = oRes.data.map(r => ({ id: r.id, created_at: r.created_at, ...(r.data || {}) }));
+      LS.set('inj_orders', state.orders);
+    }
+  } catch (e) {
+    console.warn('Supabase sync skipped:', e);
+  }
+}
+
+async function saveProductToStore(prod) {
+  const idx = state.products.findIndex(p => p.id === prod.id);
+  if (idx >= 0) state.products[idx] = prod;
+  else state.products.unshift(prod);
+  LS.set('inj_products', state.products);
+  if (state.sb && state.dbConnected) {
+    await state.sb.from('products').upsert({ id: prod.id, data: prod, updated_at: new Date().toISOString() });
+  }
+}
+
+async function deleteProductFromStore(id) {
+  state.products = state.products.filter(p => p.id !== id);
+  LS.set('inj_products', state.products);
+  if (state.sb && state.dbConnected) {
+    await state.sb.from('products').delete().eq('id', id);
+  }
+}
+
+async function saveOrderToStore(order) {
+  state.orders.unshift(order);
+  LS.set('inj_orders', state.orders);
+  if (state.sb && state.dbConnected) {
+    await state.sb.from('orders').upsert({ id: order.id, data: order });
+  }
+}
+
+async function saveSettingsToStore(newSettings) {
+  state.settings = { ...state.settings, ...newSettings };
+  LS.set('inj_settings', state.settings);
+  if (state.sb && state.dbConnected) {
+    await state.sb.from('settings').upsert({ id: 'main', data: state.settings, updated_at: new Date().toISOString() });
+  }
+}
+
+/* ==================== HELPERS & UI ==================== */
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+function resolveImg(key) {
+  if (!key) return window.IMG_BACKUP.part;
+  if (/^https?:\/\//i.test(key) || key.startsWith('data:')) return key;
+  return window.IMG_BACKUP[key] || window.IMG_BACKUP.part;
+}
+
+function updateBadges() {
+  const cCount = state.cart.reduce((s, x) => s + x.qty, 0);
+  const cEl = document.getElementById('cartN');
+  cEl.dataset.n = String(cCount);
+  cEl.textContent = String(cCount);
+
+  const wCount = state.wish.length;
+  const wEl = document.getElementById('wishN');
+  wEl.dataset.n = String(wCount);
+  wEl.textContent = String(wCount);
+
+  const acctEl = document.getElementById('acctLabel');
+  acctEl.textContent = state.session ? (state.session.role === 'admin' ? 'Admin' : state.session.name.split(' ')[0]) : 'Account';
+}
+
+function applySettingsToChrome() {
+  const s = state.settings;
+  document.getElementById('storeName').textContent = s.storeName || 'Injanda';
+  document.getElementById('logoSub').textContent = s.logoSub || 'Trading & Consult';
+  document.getElementById('announce').textContent = s.announce || '';
+  document.getElementById('tbContact').textContent = `${s.phone || ''} · ${s.email || ''}`;
+  document.getElementById('fName').textContent = `${s.storeName} ${s.logoSub}`;
+  document.getElementById('fContact').textContent = `${s.address} · ${s.phone} · ${s.email}`;
+}
+
+function toggleDrawer(open) {
+  document.getElementById('drawer').classList.toggle('on', open);
+  document.getElementById('scrim').classList.toggle('on', open);
+  if (open) renderCartDrawer();
+}
+
+function openModal(html) {
+  document.getElementById('modalBox').innerHTML = `<button type="button" class="modal-close" onclick="closeModal()">✕</button>${html}`;
+  document.getElementById('modal').classList.add('on');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('on');
+}
+
+function addToCart(id, qty = 1) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  const item = state.cart.find(x => x.id === id);
+  if (item) item.qty += qty;
+  else state.cart.push({ id: p.id, name: p.name, sku: p.sku, price: Number(p.price || 0), qty });
+  LS.set('inj_cart', state.cart);
+  updateBadges();
+  toast(`Added "${p.name}" to quote list`);
+}
+
+function toggleWish(id) {
+  const idx = state.wish.indexOf(id);
+  if (idx >= 0) { state.wish.splice(idx, 1); toast('Removed from saved items'); }
+  else { state.wish.push(id); toast('Saved to wishlist'); }
+  LS.set('inj_wish', state.wish);
+  updateBadges();
+  renderRoute();
+}
+
+function updateCartQty(id, delta) {
+  const item = state.cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) state.cart = state.cart.filter(x => x.id !== id);
+  LS.set('inj_cart', state.cart);
+  updateBadges();
+  renderCartDrawer();
+}
+
+function renderCartDrawer() {
+  const list = document.getElementById('cartList');
+  const foot = document.getElementById('cartFoot');
+  if (!state.cart.length) {
+    list.innerHTML = '<p class="muted">Your quote / order list is empty.</p>';
+    foot.innerHTML = `<button type="button" class="btn ghost block" onclick="toggleDrawer(false)">Continue Browsing</button>`;
+    return;
+  }
+  const total = state.cart.reduce((s, x) => s + (x.price * x.qty), 0);
+  list.innerHTML = state.cart.map(x => `
+    <div class="ci">
+      <div>
+        <strong>${x.name}</strong>
+        <div class="muted" style="font-size:.78rem">SKU: ${x.sku} ${x.price > 0 ? '· ฿' + x.price.toLocaleString() : '· Quote item'}</div>
+      </div>
+      <div class="qty-box">
+        <button type="button" onclick="updateCartQty('${x.id}', -1)">−</button>
+        <span>${x.qty}</span>
+        <button type="button" onclick="updateCartQty('${x.id}', 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+  foot.innerHTML = `
+    ${total > 0 ? `<div style="display:flex;justify-content:space-between;margin-bottom:.75rem;font-weight:700"><span>Estimated Total:</span><span>฿${total.toLocaleString()}</span></div>` : ''}
+    <button type="button" class="btn block" onclick="toggleDrawer(false);navigate('quote')">Proceed to Request Quote (${state.cart.length})</button>
+  `;
+}
+
+function openProductModal(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  openModal(`
+    <div style="display:grid;gap:1rem">
+      <img src="${resolveImg(p.img)}" alt="${p.name}" style="width:100%;max-height:15rem;object-fit:cover;border-radius:var(--rs)">
+      <div>
+        <span class="cl">${p.cat} · SKU: ${p.sku}</span>
+        <h2 style="font-size:1.35rem;margin:.25rem 0">${p.name}</h2>
+        ${p.brands ? `<p style="font-size:.82rem;color:var(--blue);font-weight:600">Compatible Machines: ${p.brands}</p>` : ''}
+      </div>
+      <p style="color:var(--tx)">${p.desc || ''}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px solid var(--line)">
+        <strong>${Number(p.price) > 0 ? '฿' + Number(p.price).toLocaleString() : 'Price on Request (RFQ)'}</strong>
+        <button type="button" class="btn" onclick="addToCart('${p.id}');closeModal()">+ Add to Quote List</button>
+      </div>
+    </div>
+  `);
+}
+
+/* ==================== NAVIGATION & VIEWS ==================== */
+function renderNav() {
+  const sCat = document.getElementById('sCat');
+  const cnav = document.getElementById('cnav');
+  const fCats = document.getElementById('fCats');
+
+  sCat.innerHTML = CATEGORIES.map(c => `<option value="${c.id}" ${state.cat === c.id ? 'selected' : ''}>${c.label}</option>`).join('');
+  cnav.innerHTML = CATEGORIES.map(c => `
+    <a href="#/cat/${c.id}" class="${state.route === 'home' && state.cat === c.id ? 'on' : ''}" onclick="event.preventDefault();state.cat='${c.id}';navigate('home')">${c.label}</a>
+  `).join('') + `
+    <a href="#/quote" class="cta" onclick="event.preventDefault();navigate('quote')">Request a Quote</a>
+  `;
+  fCats.innerHTML = CATEGORIES.filter(c => c.id !== 'all').map(c => `
+    <a href="#/cat/${c.id}" onclick="event.preventDefault();state.cat='${c.id}';navigate('home')">${c.label}</a>
+  `).join('');
+}
+
+function navigate(route) {
+  state.route = route;
+  window.location.hash = '#/' + (route === 'home' ? '' : route);
+  renderNav();
+  renderRoute();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderStorefrontView() {
+  const kw = state.q.trim().toLowerCase();
+  const list = state.products.filter(p => {
+    const okCat = state.cat === 'all' || p.cat === state.cat;
+    const okQ = !kw || [p.name, p.sku, p.desc, p.brands, p.cat].some(v => String(v || '').toLowerCase().includes(kw));
+    return okCat && okQ;
+  });
+
+  return `
+    <div class="wrap">
+      <section class="hero">
+        <div class="banner-card">
+          <div class="st">
+            <em>DIN ISO 9001 CERTIFIED · ${state.dbConnected ? 'SUPABASE LIVE' : 'LOCAL CATALOG'}</em>
+            <h2>Spare Parts & Services for Printing & Packaging</h2>
+            <p>Web up kites, rollers, folding blades, stitcher parts, servo motor repairs & custom CNC manufacturing to your drawing or sample.</p>
+            <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.35rem">
+              <button type="button" class="btn" onclick="navigate('quote')">Submit Drawing / RFQ</button>
+              <button type="button" class="btn ghost" onclick="navigate('admin')">Back Office</button>
+            </div>
+          </div>
+          <img src="${resolveImg('b1')}" alt="Injanda Banner">
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sh">
+          <h2>${state.cat === 'all' ? 'All Spare Parts & Services' : CATEGORIES.find(c => c.id === state.cat)?.label} (${list.length})</h2>
+          ${kw ? `<button type="button" class="btn sm ghost" onclick="state.q='';document.getElementById('q').value='';renderRoute()">Clear Filter "${state.q}"</button>` : ''}
+        </div>
+        <div class="grid">
+          ${list.map(p => {
+            const wished = state.wish.includes(p.id);
+            return `
+              <article class="card">
+                <div class="ph" onclick="openProductModal('${p.id}')">
+                  <img src="${resolveImg(p.img)}" alt="${p.name}">
+                  <button type="button" class="wish-tag ${wished ? 'on' : ''}" title="Save item" onclick="event.stopPropagation();toggleWish('${p.id}')">${wished ? '♥' : '♡'}</button>
+                </div>
+                <div class="bd">
+                  <span class="cl">${p.cat} · ${p.sku}</span>
+                  <h4 onclick="openProductModal('${p.id}')">${p.name}</h4>
+                  <p class="desc">${p.desc || ''}</p>
+                  <div class="pr">
+                    ${Number(p.price) > 0 ? `<span class="price-val">฿${Number(p.price).toLocaleString()}</span>` : `<span class="rq">Request a quote</span>`}
+                    <span class="muted" style="font-size:.75rem">${p.kind === 'service' ? 'Service' : 'In Stock'}</span>
+                  </div>
+                  <button type="button" class="add" onclick="addToCart('${p.id}')">+ Add to Quote List</button>
+                </div>
+              </article>
+            `;
+          }).join('') || `<div class="panel" style="grid-column:1/-1;text-align:center"><p class="muted">No matching products found.</p></div>`}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderQuoteView() {
+  const user = state.session || {};
+  return `
+    <div class="wrap" style="margin-top:1.75rem;max-width:56rem">
+      <div class="sh"><h2>Request a Quote (RFQ)</h2></div>
+      <div class="panel">
+        <form class="form" id="rfqForm">
+          <div class="row2">
+            <label>Contact Name *<input name="name" required value="${user.name || ''}" placeholder="Full name"></label>
+            <label>Company Name *<input name="company" required value="${user.company || ''}" placeholder="Printing / Packaging Co., Ltd."></label>
+          </div>
+          <div class="row2">
+            <label>Email *<input type="email" name="email" required value="${user.email || ''}" placeholder="name@company.com"></label>
+            <label>Phone / LINE ID *<input name="phone" required value="${user.phone || ''}" placeholder="08x-xxx-xxxx"></label>
+          </div>
+          <label>Machine Brand & Model<input name="machine" placeholder="e.g. Heidelberg Speedmaster XL 106, KBA Rapida, Müller Martini"></label>
+          <label>Additional Specifications / Drawing Reference<textarea name="notes" placeholder="Specify dimensions, material, coating, or part numbers..."></textarea></label>
+
+          <div style="background:var(--bg);padding:1rem;border-radius:var(--rs);border:1px solid var(--line)">
+            <strong style="display:block;margin-bottom:.5rem">Selected Items (${state.cart.length})</strong>
+            ${state.cart.length ? state.cart.map(x => `
+              <div style="display:flex;justify-content:space-between;font-size:.875rem;padding:.3rem 0;border-bottom:1px solid var(--line2)">
+                <span>${x.name} (${x.sku})</span>
+                <strong>Qty: ${x.qty}</strong>
+              </div>
+            `).join('') : '<p class="muted" style="font-size:.85rem">No catalog items selected — submitting as a general custom RFQ.</p>'}
+          </div>
+
+          <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:.5rem">
+            <button type="button" class="btn ghost" onclick="navigate('home')">Back to Catalog</button>
+            <button type="submit" class="btn">Submit Quote Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function renderAccountView() {
+  if (!state.session) {
+    return `
+      <div class="wrap" style="margin-top:2rem;max-width:30rem">
+        <div class="sh"><h2>Sign In / Portal Access</h2></div>
+        <div class="panel">
+          <form class="form" id="loginForm">
+            <label>Email *<input type="email" name="email" required placeholder="admin@injanda.com or customer@company.com"></label>
+            <label>Full Name<input name="name" placeholder="Your Name"></label>
+            <label>Company<input name="company" placeholder="Company Name"></label>
+            <label>Access Role
+              <select name="role">
+                <option value="customer">Customer (Track RFQs & Saved Parts)</option>
+                <option value="admin">Staff / Admin (Full Back Office Access)</option>
+              </select>
+            </label>
+            <button type="submit" class="btn block">Continue to Portal</button>
+          </form>
+        </div>
+      </div>
+    `;
+  }
+
+  const myOrders = state.orders.filter(o => state.session.role === 'admin' || o.email === state.session.email);
+  return `
+    <div class="wrap" style="margin-top:1.75rem">
+      <div class="sh">
+        <h2>My Account — ${state.session.name}</h2>
+        <div style="display:flex;gap:.5rem">
+          ${state.session.role === 'admin' ? `<button type="button" class="btn sm navy" onclick="navigate('admin')">Open Back Office</button>` : ''}
+          <button type="button" class="btn sm ghost" onclick="state.session=null;LS.set('inj_session',null);updateBadges();navigate('account')">Log Out</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:.75rem">Quote & Order History (${myOrders.length})</h3>
+        ${myOrders.length ? `
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>RFQ ID</th><th>Date</th><th>Company</th><th>Items</th><th>Status</th></tr></thead>
+              <tbody>
+                ${myOrders.map(o => `
+                  <tr>
+                    <td><strong>${o.id}</strong></td>
+                    <td>${new Date(o.created_at || Date.now()).toLocaleDateString()}</td>
+                    <td>${o.company || '-'}</td>
+                    <td>${(o.items || []).length} item(s) ${o.machine ? '· ' + o.machine : ''}</td>
+                    <td><span class="badge ${o.status || 'new'}">${(o.status || 'new').toUpperCase()}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '<p class="muted">No quote requests found yet.</p>'}
+      </div>
+    </div>
+  `;
+}
+
+function renderAdminView() {
+  const tab = state.adminTab;
+  let bodyHtml = '';
+
+  if (tab === 'products') {
+    bodyHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
+        <strong>Catalog Products & Services (${state.products.length})</strong>
+        <button type="button" class="btn sm" onclick="openAdminProductForm()">+ Add New Item</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Price (THB)</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${state.products.map(p => `
+              <tr>
+                <td><code>${p.sku}</code></td>
+                <td><strong>${p.name}</strong><br><small class="muted">${p.brands || ''}</small></td>
+                <td>${p.cat}</td>
+                <td>${Number(p.price) > 0 ? '฿' + Number(p.price).toLocaleString() : 'RFQ'}</td>
+                <td style="white-space:nowrap">
+                  <button type="button" class="btn sm ghost" onclick="openAdminProductForm('${p.id}')">Edit</button>
+                  <button type="button" class="btn sm ghost red" onclick="handleDeleteProduct('${p.id}')">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tab === 'orders') {
+    bodyHtml = `
+      <strong style="display:block;margin-bottom:1rem">Customer Quote Requests (${state.orders.length})</strong>
+      ${state.orders.length ? `
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Customer</th><th>Machine / Notes</th><th>Items</th><th>Status</th></tr></thead>
+            <tbody>
+              ${state.orders.map((o, idx) => `
+                <tr>
+                  <td><strong>${o.id}</strong></td>
+                  <td>${o.name}<br><small class="muted">${o.company} · ${o.phone}</small></td>
+                  <td>${o.machine || '-'}<br><small class="muted">${o.notes || ''}</small></td>
+                  <td>${(o.items || []).map(i => `${i.sku} (×${i.qty})`).join(', ') || 'Custom RFQ'}</td>
+                  <td>
+                    <select class="in" style="min-height:2rem;padding:.2rem .5rem;font-size:.8rem" onchange="updateOrderStatus(${idx}, this.value)">
+                      <option value="new" ${o.status === 'new' ? 'selected' : ''}>NEW</option>
+                      <option value="quoted" ${o.status === 'quoted' ? 'selected' : ''}>QUOTED</option>
+                      <option value="done" ${o.status === 'done' ? 'selected' : ''}>COMPLETED</option>
+                    </select>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<p class="muted">No quote requests received yet.</p>'}
+    `;
+  } else if (tab === 'settings') {
+    const s = state.settings;
+    bodyHtml = `
+      <form class="form" id="settingsForm" style="max-width:40rem">
+        <div class="row2">
+          <label>Store Name<input name="storeName" value="${s.storeName || ''}"></label>
+          <label>Subtitle<input name="logoSub" value="${s.logoSub || ''}"></label>
+        </div>
+        <label>Top Announcement Bar<input name="announce" value="${s.announce || ''}"></label>
+        <div class="row2">
+          <label>Contact Phone<input name="phone" value="${s.phone || ''}"></label>
+          <label>Contact Email<input name="email" value="${s.email || ''}"></label>
+        </div>
+        <label>Office / Factory Address<input name="address" value="${s.address || ''}"></label>
+        <div><button type="submit" class="btn">Save Store Settings</button></div>
+      </form>
+    `;
+  }
+
+  return `
+    <div class="wrap" style="margin-top:1.75rem">
+      <div class="sh">
+        <h2>Back Office Management</h2>
+        <span class="badge ${state.dbConnected ? 'done' : 'quoted'}">${state.dbConnected ? 'Connected: Supabase DB' : 'Mode: Local Browser Storage'}</span>
+      </div>
+      <div class="panel">
+        <div class="tabs">
+          <button type="button" class="tab-btn ${tab === 'products' ? 'on' : ''}" onclick="state.adminTab='products';renderRoute()">Products & Services</button>
+          <button type="button" class="tab-btn ${tab === 'orders' ? 'on' : ''}" onclick="state.adminTab='orders';renderRoute()">Quotes / Orders (${state.orders.length})</button>
+          <button type="button" class="tab-btn ${tab === 'settings' ? 'on' : ''}" onclick="state.adminTab='settings';renderRoute()">Store Settings</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    </div>
+  `;
+}
+
+function openAdminProductForm(id) {
+  const p = id ? state.products.find(x => x.id === id) : { id: 'p' + Date.now().toString(36), cat: 'kites', kind: 'part', name: '', sku: '', price: 0, brands: '', desc: '', img: 'part' };
+  openModal(`
+    <h3 style="margin-bottom:1rem">${id ? 'Edit Product' : 'Add Product / Service'}</h3>
+    <form class="form" id="adminProdForm">
+      <input type="hidden" name="id" value="${p.id}">
+      <div class="row2">
+        <label>SKU *<input name="sku" required value="${p.sku || ''}"></label>
+        <label>Category
+          <select name="cat">
+            ${CATEGORIES.filter(c => c.id !== 'all').map(c => `<option value="${c.id}" ${p.cat === c.id ? 'selected' : ''}>${c.label}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <label>Product / Service Name *<input name="name" required value="${p.name || ''}"></label>
+      <div class="row2">
+        <label>Type
+          <select name="kind">
+            <option value="part" ${p.kind === 'part' ? 'selected' : ''}>Spare Part</option>
+            <option value="service" ${p.kind === 'service' ? 'selected' : ''}>Repair / CNC Service</option>
+          </select>
+        </label>
+        <label>Unit Price THB (0 = Request Quote)<input type="number" name="price" min="0" value="${p.price || 0}"></label>
+      </div>
+      <label>Compatible Machine Brands<input name="brands" value="${p.brands || ''}" placeholder="Heidelberg, KBA, MAN, Müller Martini"></label>
+      <label>Image URL (optional)<input name="img" value="${p.img && p.img !== 'part' ? p.img : ''}" placeholder="https://..."></label>
+      <label>Description<textarea name="desc">${p.desc || ''}</textarea></label>
+      <button type="submit" class="btn block">Save Item</button>
+    </form>
+  `);
+
+  document.getElementById('adminProdForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const updated = {
+      id: fd.get('id'),
+      sku: fd.get('sku').trim(),
+      cat: fd.get('cat'),
+      name: fd.get('name').trim(),
+      kind: fd.get('kind'),
+      price: Number(fd.get('price') || 0),
+      brands: fd.get('brands').trim(),
+      img: fd.get('img').trim() || 'part',
+      desc: fd.get('desc').trim()
+    };
+    await saveProductToStore(updated);
+    closeModal();
+    toast('Product saved');
+    renderRoute();
+  });
+}
+
+async function handleDeleteProduct(id) {
+  await deleteProductFromStore(id);
+  toast('Product deleted');
+  renderRoute();
+}
+
+async function updateOrderStatus(idx, status) {
+  if (!state.orders[idx]) return;
+  state.orders[idx].status = status;
+  LS.set('inj_orders', state.orders);
+  if (state.sb && state.dbConnected) {
+    await state.sb.from('orders').upsert({ id: state.orders[idx].id, data: state.orders[idx] });
+  }
+  toast('Order status updated');
+}
+
+function renderRoute() {
+  const app = document.getElementById('app');
+  if (state.route === 'quote') {
+    app.innerHTML = renderQuoteView();
+    document.getElementById('rfqForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const order = {
+        id: 'RFQ-' + Math.floor(100000 + Math.random() * 900000),
+        created_at: new Date().toISOString(),
+        name: fd.get('name'),
+        company: fd.get('company'),
+        email: fd.get('email'),
+        phone: fd.get('phone'),
+        machine: fd.get('machine'),
+        notes: fd.get('notes'),
+        items: [...state.cart],
+        status: 'new'
+      };
+      await saveOrderToStore(order);
+      state.cart = [];
+      LS.set('inj_cart', []);
+      updateBadges();
+      toast(`Submitted ${order.id} successfully!`);
+      navigate('account');
+    });
+  } else if (state.route === 'account') {
+    app.innerHTML = renderAccountView();
+    const lf = document.getElementById('loginForm');
+    if (lf) {
+      lf.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.session = {
+          email: fd.get('email').trim(),
+          name: fd.get('name').trim() || fd.get('email').split('@')[0],
+          company: fd.get('company').trim(),
+          role: fd.get('role')
+        };
+        LS.set('inj_session', state.session);
+        updateBadges();
+        toast(`Signed in as ${state.session.name}`);
+        if (state.session.role === 'admin') navigate('admin');
+        else renderRoute();
+      });
+    }
+  } else if (state.route === 'admin') {
+    app.innerHTML = renderAdminView();
+    const sf = document.getElementById('settingsForm');
+    if (sf) {
+      sf.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        await saveSettingsToStore(Object.fromEntries(fd.entries()));
+        applySettingsToChrome();
+        toast('Store settings saved');
+      });
+    }
+  } else {
+    app.innerHTML = renderStorefrontView();
+  }
+}
+
+/* ==================== BOOTSTRAP ==================== */
+document.getElementById('logoLink').addEventListener('click', e => { e.preventDefault(); state.cat = 'all'; state.q = ''; document.getElementById('q').value = ''; navigate('home'); });
+document.getElementById('cartBtn').addEventListener('click', () => toggleDrawer(true));
+document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
+document.getElementById('scrim').addEventListener('click', () => toggleDrawer(false));
+document.getElementById('wishBtn').addEventListener('click', () => {
+  const saved = state.products.filter(p => state.wish.includes(p.id));
+  openModal(`
+    <h3 style="margin-bottom:1rem">Saved Items (${saved.length})</h3>
+    ${saved.length ? saved.map(p => `
+      <div class="ci">
+        <div><strong>${p.name}</strong><br><small class="muted">${p.sku}</small></div>
+        <button type="button" class="btn sm" onclick="addToCart('${p.id}');closeModal()">+ Add to Quote</button>
+      </div>
+    `).join('') : '<p class="muted">No saved items yet. Click ♡ on any product card to save it.</p>'}
+  `);
+});
+document.getElementById('sCat').addEventListener('change', e => { state.cat = e.target.value; navigate('home'); });
+document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); state.q = document.getElementById('q').value; navigate('home'); });
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+window.addEventListener('hashchange', () => {
+  const h = window.location.hash.replace(/^#\/?/, '');
+  if (h === 'quote' || h === 'account' || h === 'admin') {
+    state.route = h;
+    renderNav();
+    renderRoute();
+  }
+});
+
+(async function boot() {
+  initSupabase();
+  await syncFromSupabase();
+  applySettingsToChrome();
+  updateBadges();
+  const h = window.location.hash.replace(/^#\/?/, '');
+  if (['quote', 'account', 'admin'].includes(h)) state.route = h;
+  renderNav();
+  renderRoute();
+})();
+</script>
+</body>
+</html>
